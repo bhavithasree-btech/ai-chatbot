@@ -1,0 +1,42 @@
+[
+    {
+        "keywords": ["hello", "hi", "hey"],
+        "responses": [
+            "Hi! How can I help you today?",
+            "Hello! Welcome to AI Chatbot.",
+            "Hey there!"
+        ]
+    },
+
+    {
+        "keywords": ["machine learning", "ml"],
+        "responses": [
+            "Machine Learning is a branch of AI that allows systems to learn from data.",
+            "Machine Learning enables computers to improve automatically through experience."
+        ]
+    },
+
+    {
+        "keywords": ["python"],
+        "responses": [
+            "Python is a popular programming language used in AI, Web Development, and Data Science.",
+            "Python is easy to learn and widely used."
+        ]
+    },
+
+    {
+        "keywords": ["flask"],
+        "responses": [
+            "Flask is a lightweight Python web framework.",
+            "Flask helps developers build web applications quickly."
+        ]
+    },
+
+    {
+        "keywords": ["bye", "goodbye"],
+        "responses": [
+            "Goodbye! Have a great day.",
+            "See you later!"
+        ]
+    }
+]

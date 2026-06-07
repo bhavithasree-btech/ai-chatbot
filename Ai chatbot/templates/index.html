@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>🤖 AI Chatbot</h1>
+            <p>Welcome, {{ user }}</p>
+        </div>
+
+        <div>
+            <button onclick="toggleTheme()">
+                🌙 Dark Mode
+            </button>
+
+            <a href="/logout">
+                Logout
+            </a>
+        </div>
+
+    </div>
+
+    <div id="chat-box">
+
+        <div class="bot-message">
+            Welcome! Ask me anything.
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Type your message..."
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+        <button onclick="startVoice()">
+            🎤
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleTheme(){
+    document.body.classList.toggle("dark-mode");
+}
+
+function startVoice(){
+
+    const recognition =
+    new webkitSpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.start();
+
+    recognition.onresult = function(event){
+
+        document.getElementById("user-input").value =
+        event.results[0][0].transcript;
+    };
+}
+
+function sendMessage(){
+
+    let input =
+    document.getElementById("user-input");
+
+    let message =
+    input.value.trim();
+
+    if(message === "") return;
+
+    let chatBox =
+    document.getElementById("chat-box");
+
+    chatBox.innerHTML += `
+        <div class="user-message">
+            ${message}
+        </div>
+    `;
+
+    chatBox.innerHTML += `
+        <div id="loading" class="bot-message">
+            🤖 Bot is typing...
+        </div>
+    `;
+
+    fetch("/chat", {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            message:message
+        })
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("loading").remove();
+
+        chatBox.innerHTML += `
+            <div class="bot-message">
+                <pre>${data.response}</pre>
+            </div>
+        `;
+
+        chatBox.scrollTop =
+        chatBox.scrollHeight;
+    });
+
+    input.value = "";
+}
+
+document
+.getElementById("user-input")
+.addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+        sendMessage();
+    }
+});
+
+</script>
+
+</body>
+</html>

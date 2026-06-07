@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:linear-gradient(
+                135deg,
+                #4f46e5,
+                violet,
+                #06b6d4
+            );
+        }
+
+        .login-container{
+
+            width:420px;
+
+            padding:40px;
+
+            border-radius:25px;
+
+            background:rgba(255,255,255,0.15);
+
+            backdrop-filter:blur(20px);
+
+            box-shadow:
+            0 8px 32px rgba(0,0,0,0.3);
+
+            text-align:center;
+
+            color:white;
+        }
+
+        .logo{
+            font-size:80px;
+            margin-bottom:15px;
+        }
+
+        h1{
+            margin-bottom:10px;
+            font-size:34px;
+        }
+
+        .subtitle{
+            opacity:0.9;
+            margin-bottom:30px;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            outline:none;
+
+            font-size:16px;
+
+            margin-bottom:20px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#ffffff;
+
+            color:#4f46e5;
+
+            font-size:17px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:
+            0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .footer{
+
+            margin-top:20px;
+
+            font-size:14px;
+
+            opacity:0.8;
+        }
+
+        .error{
+            color:#ffdddd;
+            margin-bottom:15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">🤖</div>
+
+    <h1>AI Chatbot</h1>
+
+    <p class="subtitle">
+        Sign in and start chatting with AI
+    </p>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+   
+
+</div>
+
+</body>
+</html>
